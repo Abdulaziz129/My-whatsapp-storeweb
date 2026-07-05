@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Grid WhatsApp Store</title>
+    <style>
+        /* --- GLOBAL STYLES --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* --- NAVIGATION BAR --- */
+        header {
+            background-color: #ffffff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #25D366;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #25D366;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        /* --- MAIN CONTENT & STRICT DESKTOP GRID --- */
+        main {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            flex-grow: 1;
+        }
+
+        .category-section {
+            margin-bottom: 50px;
+            padding-top: 80px; 
+            margin-top: -80px;
+        }
+
+        .category-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: #222;
+            border-bottom: 3px solid #25D366;
+            padding-bottom: 5px;
+            display: inline-block;
+        }
+
+        /* Desktop Grid Layout: Explicitly 4 equal columns */
+        .shop-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        /* --- PRODUCT CARD --- */
+        .product-card {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background-color: #f0f0f0;
+        }
+
+        .product-info {
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .product-title {
+            font-size: 1rem;
+            color: #333;
+            margin-bottom: 8px;
+            min-height: 40px; 
+            line-height: 1.3;
+        }
+
+        .product-price {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #128C7E;
+            margin-bottom: 15px;
+        }
+
+        .buy-btn {
+            background-color: #25D366;
+            color: white;
+            border: none;
+            padding: 12px;
+            font-size: 0.95rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-top: auto;
+            text-align: center;
+        }
+
+        .buy-btn:hover {
+            background-color: #128C7E;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #222;
+            color: #bbb;
+            padding: 40px 20px 20px 20px;
+            margin-top: auto;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #444;
+        }
+
+        .footer-column h3 {
+            color: #fff;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column ul li a {
+            color: #bbb;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-column ul li a:hover {
+            color: #25D366;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            font-size: 0.85rem;
+        }
+
+        /* --- RESPONSIVE BREAKPOINTS --- */
+        @media (max-width: 1024px) {
+            .shop-container {
+                grid-template-columns: repeat(3, 1fr); /* 3 columns on smaller desktops/tablets */
+            }
+        }
+
+        @media (max-width: 768px) {
+            .shop-container {
+                grid-template-columns: repeat(2, 1fr); /* 2 columns on small tablets/large mobiles */
+            }
+            .nav-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .shop-container {
+                grid-template-columns: 1fr; /* 1 column on pure mobile screens */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="nav-container">
+            <a href="#" class="logo">🛍️ WhatsAppStore</a>
+            <ul class="nav-links">
+                <li><a href="#electronics">Electronics</a></li>
+                <li><a href="#fashion">Fashion</a></li>
+                <li><a href="#home">Home Decor</a></li>
+                <li><a href="#sports">Sports & Fitness</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Welcome to Our Store</h1>
+        <p>Click any item to order directly with us on WhatsApp instantly!</p>
+    </section>
+
+    <main>
+        
+        <section id="electronics" class="category-section">
+            <h2 class="category-title">Electronics</h2>
+            <div class="shop-container">
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400" class="product-image" id="img-e1">
+                    <div class="product-info">
+                        <h3 class="product-title" id="title-e1">Wireless Bluetooth Headphones</h3>
+                        <p class="product-price" id="price-e1">$99.00</p>
+                        <button class="buy-btn" onclick="sendToWhatsApp('e1')">Order on WhatsApp</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400" class="product-image" id="img-e2">
+                    <div class="product-info">
+                        <h3 class="product-title" id="title-e2">Minimalist Smart Watch</h3>
+                        <p class="product-price" id="price-e2">$149.00</p>
+                        <button class="buy-btn" onclick="sendToWhatsApp('e2')">Order on WhatsApp</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=400" class="product-image" id="img-e3">
+                    <div class="product-info">
+                        <h3 class="product-title" id="title-e3">Smart Fitness Band</h3>
+                        <p class="product-price" id="price-e3">$49.00</p>
+                        <button class="buy-btn" onclick="sendToWhatsApp('e3')">Order on WhatsApp</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=400" class="product-image" id="img-e4">
+                    <div class="product-info">
+                        <h3 class="product-title" id="title-e4">4K Ultra HD Monitor</h3>
+                        <p class="product-price" id="price-e4">$289.00</p>
+                        <button class="buy-btn" onclick="sendToWhatsApp('e4')">Order on WhatsApp</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1560807707-8cc77767d783?w=400" class="product-image" id="img-e5">
+                    <div class="product-info">
+                        <h3 class="product-title" id="title-e5">Mechanical Gaming Keyboard</h3>
+                        <p class="product-price" id="price-e5">$79.00</p>
+                        <button class="buy-btn" onclick="sendToWhatsApp('e5')">Order on WhatsApp</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?w=400" class="product-image" id="img-e6">
+                    <div class="product-info">
+                        <h3 class="product-title" id="title-e6">Wireless Ergonomic Mouse</h3>
+                        <p class="product-price" id="price-e6">$35.00</p>
+                        <button class="buy-btn" onclick="sendToWhatsApp('e6')">Order on WhatsApp</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1608248597481-496100c8c836?w=400" class="product-image" id="img-e7">
+                    <div class="product-info">
+                        <h3 class="product-title" id="title-e7">Portable Bluetooth Speaker</h3>
+                        <p class="product-price" id="price-e7">$59.00</p>
+                        <button class="buy-btn" onclick="sendToWhatsApp('e7')">Order on WhatsApp</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?w=400" class="product-image" id="img-e8">
+                    <div class="product-info">
+                        <h3 class="product-title" id="title-e8">Noise Cancelling Earbuds</h3>
+                        <p class="product-price" id="price-e8">$119.00</p>
+                        <button class="buy-btn" onclick="sendToWhatsApp('e8')">Order on WhatsApp</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="fashion" class="category-section">
+            <h2 class="category-title">Fashion & Apparel</h2>
+            <div class="shop-container">
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400" class="product-image" id="img-f1">
+                    <div class="product-info">
+                        <h3 class="product-title" id="title-f1">Classic Red Sneakers</h3>
+                        <p class="product-price" id="price-f1">$85.00</p>
+                        <button class="buy-btn" onclick="sendToWhatsApp('f1')">Order on WhatsApp</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400" class="product-image" id="img-f2">
+                    <div class="product-info">
+                        <h3 class="product-title" id="title-f2">Premium Leather Jacket</h3>
+                        <p class="product-price" id="price-f2">$199.00</p>
+                        <button class="buy-btn" onclick="sendToWhatsApp('f2')">Order on WhatsApp</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400" class="product-image" id="img-f3">
+                    <div class="product-info">
+                        <h3 class="product-title" id="title-f3">Stylish Sunglasses</h3>
+                        <p class="product-price" id="price-f3">$25.00</p>
+                        <button class="buy-btn" onclick="sendToWhatsApp('f3')">Order on WhatsApp</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=400" class="product-image" id="img-f4">
+                    <div class="product-info">
+                        <h3 class="product-title" id="title-f4">Minimalist White T-Shirt</h3>
+                        <p class="product-price" id="price-f4">$19.99</p>
+                        <button class="buy-btn" onclick="sendToWhatsApp('f4')">Order on WhatsApp</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=400" class="product-image" id="img-f5">
+                    <div class="product-info">
+                        <h3 class="product-title" id="title-f5">Canvas Everyday Backpack</h3>
+                        <p class="product-price" id="price-f5">$45.00</p>
+                        <button class="buy-btn" onclick="sendToWhatsApp('f5')">Order on WhatsApp</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=400" class="product-image" id="img-f6">
+                    <div class="product-info">
+                        <h3 class="product-title" id="title-f6">Women's Designer Heels</h3>
+                        <p class="product-price" id="price-f6">$120.00</p>
+                        <button class="buy-btn" onclick="sendToWhatsApp('f6')">Order on WhatsApp</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?w=400" class="product-image" id="img-f7">
+                    <div class="product-info">
+                        <h3 class="product-title" id="title-f7">Men's Casual Slim Suit</h3>
+                        <p class="product-price" id="price-f7">$250.00</p>
+                        <button class="buy-btn" onclick="sendToWhatsApp('f7')">Order on WhatsApp</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=400" class="product-image" id="img-f8">
+                    <div class="product-info">
+                        <h3 class="product-title" id="title-f8">Cozy Winter Sweater</h3>
+                        <p class="product-price" id="price-f8">$38.00</p>
+                        <button class="buy-btn" onclick="sendToWhatsApp('f8')">Order on WhatsApp</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="home" class="category-section">
+            <h2 class="category-title">Home Decor & Living</h2>
+            <div class="shop-container">
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?w=400" class="product-image" id="img-h1">
+                    <div class="product-info">
+                        <h3 class="product-title" id="title-h1">Modern Desk Lamp</h3>
+                        <p class="product-price" id="price-h1">$34.99</p>
+                        <button class="buy-btn" onclick="sendToWhatsApp('h1')">Order on WhatsApp</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=400" class="product-image" id="img-h2">
+                    <div class="product-info">
+                        <h3 class="product-title" id="title-h2">Minimalist Ceramic Vase</h3>
+                        <p class="product-price" id="price-h2">$22.00</p>
+                        <button class="buy-btn" onclick="sendToWhatsApp('h2')">Order on WhatsApp</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1598928506311-c55ded91a20c?w=400" class="product-image" id="img-h3">
+                    <div class="product-info">
+                        <h3 class="product-title" id="title-h3">Velvet Accent Pillow</h3>
+                        <p class="product-price" id="price-h3">$18.50</p>
+                        <button class="buy-btn" onclick="sendToWhatsApp('h3')">Order on WhatsApp</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1540518614846-7eded433c457?w=400" class="product-image" id="img-h4">
+                    <div class="product-info">
+                        <h3 class="product-title" id="title-h4">Solid Wood Coffee Table</h3>
+                        <p class="product-price" id="price-h4">$175.00</p>
+                        <button class="buy-btn" onclick="sendToWhatsApp('h4')">Order on WhatsApp</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1545232979-8bf34eb9757b?w=400" class="product-image" id="img-h5">
+                    <div class="product-info">
+                        <h3 class="product-title" id="title-h5">Scented Soy Candle Set</h3>
+                        <p class="product-price" id="price-h5">$28.00</p>
+                        <button class="buy-btn" onclick="sendToWhatsApp('h5')">Order on WhatsApp</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=400" class="product-image" id="img-h6">
+                    <div class="product-info">
+                        <h3 class="product-title" id="title-h6">Ergonomic Office Chair</h3>
+                        <p class="product-price" id="price-h6">$145.00</p>
+                        <button class="buy-btn" onclick="sendToWhatsApp('h6')">Order on WhatsApp</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1538688525198-9b88f6f53126?w=400" class="product-image" id="img-h7">
+                    <div class="product-info">
+                        <h3 class="product-title" id="title-h7">Abstract Wall Art Frame</h3>
+                        <p class="product-price" id="price-h7">$40.00</p>
+                        <button class="buy-btn" onclick="sendToWhatsApp('h7')">Order on WhatsApp</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1600121848594-d8644e57abab?w=400" class="product-image" id="img-h8">
+                    <div class="product-info">
+                        <h3 class="product-title" id="title-h8">Woven Boho Area Rug</h3>
+                        <p class="product-price" id="price-h8">$89.00</p>
+                        <button class="buy-btn" onclick="sendToWhatsApp('h8')">Order on WhatsApp</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="sports" class="category-section">
+            <h2 class="category-title">Sports & Fitness</h2>
+            <div class="shop-container">
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1601925260368-ae2f83cf8b7f?w=400" class="product-image" id="img-s1">
+                    <div class="product-info">
+                        <h3 class="product-title" id="title-s1">Eco-Friendly Yoga Mat</h3>
+                        <p class="product-price" id="price-s1">$29.99</p>
+                        <button class="buy-btn" onclick="sendToWhatsApp('s1')">Order on WhatsApp</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=400" class="product-image" id="img-s2">
+                    <div class="product-info">
+                        <h3 class="product-title" id="title-s2">Adjustable Dumbbell Set</h3>
+                        <p class="product-price" id="price-s2">$120.00</p>
+                        <button class="buy-btn" onclick="sendToWhatsApp('s2')">Order on WhatsApp</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1605296867304-46d5465a25f1?w=400" class="product-image" id="img-s3">
+                    <div class="product-info">
+                        <h3 class="product-title" id="title-s3">Heavy Duty Resistance Bands</h3>
+                        <p class="product-price" id="price-s3">$15.00</p>
+                        <button class="buy-btn" onclick="sendToWhatsApp('s3')">Order on WhatsApp</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?w=400" class="product-image" id="img-s4">
+                    <div class="product-info">
+                        <h3 class="product-title" id="title-s4">Aluminum Sports Water Bottle</h3>
+                        <p class="product-price" id="price-s4">$19.50</p>
+                        <button class="buy-btn" onclick="sendToWhatsApp('s4')">Order on WhatsApp</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?w=400" class="product-image" id="img-s5">
+                    <div class="product-info">
+                        <h3 class="product-title" id="title-s5">Waterproof Sports Backpack</h3>
+                        <p class="product-price" id="price-s5">$39.00</p>
+                        <button class="buy-btn" onclick="sendToWhatsApp('s5')">Order on WhatsApp</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=400" class="product-image" id="img-s6">
+                    <div class="product-info">
+                        <h3 class="product-title" id="title-s6">Pro Football / Soccer Ball</h3>
+                        <p class="product-price" id="price-s6">$25.00</p>
+                        <button class="buy-btn" onclick="sendToWhatsApp('s6')">Order on WhatsApp</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1595078475328-1ab05d0a6a0e?w=400" class="product-image" id="img-s7">
+                    <div class="product-info">
+                        <h3 class="product-title" id="title-s7">Ab Roller Wheel Kit</h3>
+                        <p class="product-price" id="price-s7">$22.99</p>
+                        <button class="buy-btn" onclick="sendToWhatsApp('s7')">Order on WhatsApp</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1511994714008-b6d68a8b32a2?w=400" class="product-image" id="img-s8">
+                    <div class="product-info">
+                        <h3 class="product-title" id="title-s8">High-Density Foam Roller</h3>
+                        <p class="product-price" id="price-s8">$17.00</p>
+                        <button class="buy-btn" onclick="sendToWhatsApp('s8')">Order on WhatsApp</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>About Us</h3>
+                <p style="font-size: 0.9rem; line-height: 1.5;">We bring shopping directly to your WhatsApp inbox. Instant deals, direct communication, seamless ordering.</p>
+            </div>
+            <div class="footer-column">
+                <h3>Shop Categories</h3>
+                <ul>
+                    <li><a href="#electronics">Electronics</a></li>
+                    <li><a href="#fashion">Fashion</a></li>
+                    <li><a href="#home">Home Decor</a></li>
+                    <li><a href="#sports">Sports & Fitness</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Customer Support</h3>
+                <ul>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Shipping Policy</a></li>
+                    <li><a href="#">Returns & Refunds</a></li>
+                    <li><a href="#">Privacy Settings</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 WhatsAppStore. All Rights Reserved. Built with HTML, CSS, and JS.
+        </div>
+    </footer>
+
+    <script>
+        function sendToWhatsApp(productId) {
+            // Replace with the shop owner's real WhatsApp phone number (include country code, NO punctuation)
+            const phoneNumber = "233247946116"; 
+
+            // Extract elements dynamically using the custom ID
+            const title = document.getElementById(`title-${productId}`).innerText;
+            const price = document.getElementById(`price-${productId}`).innerText;
+            const imageUrl = document.getElementById(`img-${productId}`).src;
+
+            /* CRITICAL FIX FOR IMAGE DISPLAY IN CHAT: 
+               Placing the raw image URL on its own completely isolated final line 
+               forces the WhatsApp app to generate a visual snippet link preview.
+            */
+            const message = `Hello! I want to purchase this product:\n\n` +
+                            `📦 *Item:* ${title}\n` +
+                            `💰 *Price:* ${price}\n\n` +
+                            `${imageUrl}`;
+
+            // Transform raw characters safely into URL format
+            const encodedMessage = encodeURIComponent(message);
+
+            // Construct API connection link
+            const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+            
+            // Redirect the webpage directly to WhatsApp
+            window.open(whatsappUrl, 'https://wa.me/message/CE67523SV3NCN1');
+        }
+    </script>
+
+</body>
+</html>
